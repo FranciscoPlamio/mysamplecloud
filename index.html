@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sample static site — ready for Cloudflare Pages, Workers, or CDN." />
+  <meta name="theme-color" content="#f38020" />
+  <title>My Site · Cloudflare-ready</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">MyCloudflare</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="navMenu" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#deploy">Deploy</a>
+        <a href="#contact">Contact</a>
+        <a href="https://developers.cloudflare.com/pages/" class="nav-cta" target="_blank" rel="noopener noreferrer">Cloudflare Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="hero-badge" id="edgeBadge">
+          <span class="pulse" aria-hidden="true"></span>
+          Served at the edge
+        </p>
+        <h1>Static homepage, <span class="accent">Cloudflare-ready</span></h1>
+        <p class="hero-lead">
+          Drop this folder into <strong>Cloudflare Pages</strong> or point your origin here.
+          HTML, CSS, and JS only — no build step required.
+        </p>
+        <div class="hero-actions">
+          <a href="#deploy" class="btn btn-primary">How to deploy</a>
+          <button type="button" class="btn btn-ghost" id="themeBtn" aria-pressed="false">Toggle theme</button>
+        </div>
+        <dl class="hero-stats" aria-label="Quick facts">
+          <div>
+            <dt>Stack</dt>
+            <dd>Static</dd>
+          </div>
+          <div>
+            <dt>Latency</dt>
+            <dd id="latencyHint">— ms</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd id="yearDisplay">—</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="section-title">Why this works on Cloudflare</h2>
+        <p class="section-intro">Cache-friendly assets, no server required, global CDN by default.</p>
+        <ul class="feature-grid">
+          <li class="feature-card">
+            <span class="feature-icon" aria-hidden="true">⚡</span>
+            <h3>Fast everywhere</h3>
+            <p>Static files cache at 300+ cities. First byte close to your visitors.</p>
+          </li>
+          <li class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🔒</span>
+            <h3>HTTPS &amp; rules</h3>
+            <p>Free SSL, WAF, and Page Rules or Workers for redirects and headers.</p>
+          </li>
+          <li class="feature-card">
+            <span class="feature-icon" aria-hidden="true">📦</span>
+            <h3>Pages or origin</h3>
+            <p>Use Pages for git deploys, or any host + orange-cloud DNS.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="deploy">
+      <div class="container">
+        <h2 class="section-title">Deploy in minutes</h2>
+        <ol class="steps">
+          <li>
+            <strong>Cloudflare Pages</strong> — Connect repo or upload this folder.
+          </li>
+          <li>
+            <strong>Build</strong> — Leave empty (static). Output: <code>/</code> or project root.
+          </li>
+          <li>
+            <strong>Custom domain</strong> — Add in Pages or DNS; proxy (orange cloud) on.
+          </li>
+        </ol>
+        <pre class="code-block" tabindex="0"><code># Optional: wrangler pages deploy ./mycloudflare</code></pre>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container narrow">
+        <h2 class="section-title">Say hello</h2>
+        <form class="contact-form" id="contactForm" novalidate>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Your message (demo only — not sent)"></textarea>
+          <button type="submit" class="btn btn-primary">Send (demo)</button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Sample static site · Replace with your content</p>
+      <a href="#top" class="back-top" id="backTop">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
